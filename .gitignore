@@ -32,3 +32,15 @@ client/yarn-error.log*
 dist
 pass
 coverage
+
+# Local environment files and generated signing/TLS keys
+.env
+.env.*
+!.env.sample
+!.env.*.sample
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
