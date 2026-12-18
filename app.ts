@@ -33,7 +33,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(cors({
-  origin: allowedOrigins.length > 0 ? allowedOrigins : "*",
+  origin: allowedOrigins.length > 0 ? allowedOrigins : true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   credentials: true
 }));
@@ -46,8 +46,8 @@ app.use((req, res, next) => {
     if (allowedOrigins.includes(requestOrigin)) {
       res.header("Access-Control-Allow-Origin", requestOrigin);
     }
-  } else {
-    res.header("Access-Control-Allow-Origin", "*");
+  } else if (requestOrigin) {
+    res.header("Access-Control-Allow-Origin", requestOrigin);
   }
   res.header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
   res.header("Access-Control-Allow-Headers", req.headers["access-control-request-headers"] || "Content-Type, Authorization");
