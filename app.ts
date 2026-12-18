@@ -33,32 +33,14 @@ app.use((req, res, next) => {
   next();
 });
 app.use(cors({
-  origin: allowedOrigins.length > 0 ? allowedOrigins : "*",
+  // Only emit CORS headers for explicitly configured browser origins.
+  origin: (origin, callback) => callback(null, origin !== undefined && allowedOrigins.includes(origin)),
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   credentials: true
 }));
 const MAX_JSON_PAYLOAD = process.env.MAX_JSON_PAYLOAD || "25mb";
 app.use(bodyParser.json({ limit: MAX_JSON_PAYLOAD }));
 app.use(bodyParser.urlencoded({ extended: true, limit: MAX_JSON_PAYLOAD }));
-app.use((req, res, next) => {
-  if (allowedOrigins.length > 0) {
-    const requestOrigin = req.headers.origin;
-    if (allowedOrigins.includes(requestOrigin)) {
-      res.header("Access-Control-Allow-Origin", requestOrigin);
-    }
-  } else {
-    res.header("Access-Control-Allow-Origin", "*");
-  }
-  res.header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
-  res.header("Access-Control-Allow-Headers", req.headers["access-control-request-headers"] || "Content-Type, Authorization");
-  res.header("Access-Control-Allow-Credentials", "true");
-  if (req.method === "OPTIONS") {
-    res.sendStatus(204);
-    return;
-  }
-  next();
-});
-
 // Basic rate limiting to mitigate brute-force/flooding
 app.use("/api", limiter);
 
