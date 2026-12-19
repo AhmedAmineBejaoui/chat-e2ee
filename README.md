@@ -1,3 +1,30 @@
+<!-- portfolio-language-guide -->
+# chat-e2ee
+
+**English** · [Deutsch](#deutsch) · [Français](#français)
+
+Ephemeral encrypted messaging with React, WebCrypto and Socket.IO. · TypeScript
+
+<details>
+<summary>Deutsch</summary>
+
+## Deutsch
+
+Flüchtige verschlüsselte Nachrichten mit React, WebCrypto und Socket.IO. · TypeScript
+
+</details>
+
+<details>
+<summary>Français</summary>
+
+## Français
+
+Messagerie éphémère chiffrée avec React, WebCrypto et Socket.IO. · TypeScript
+
+</details>
+
+---
+
 ## chat-e2ee
 **Disposable chat session**: this app will allow two mutually agreed users to have a chat in _end-to-end_ encrypted environment. The app itself doesn't track you or ask for any information from you. Data is owned by **only you** and **only while chatting**. Your private key is generated on your device and never leaves your device. This is not a replacement for your usual chat application.  
 
